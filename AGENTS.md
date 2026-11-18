@@ -54,6 +54,57 @@ Marky is a **local-first notes app**: people write notes in Markdown, read them 
 - **If something is missing** (a screen, a state, a component, an icon, copy), **stop, flag it, and ask the user how to proceed.** Do not "fill in" with Material defaults or your own design.
 - Both platforms and both themes: verify against the iOS *and* Android variants, light *and* dark.
 
+**Building reusable components — Material 3 first, wrapped to the designs**
+
+Every reusable component in `:core:designsystem` is a **thin wrapper around a ready-made Material 3 composable**, customised through the M3 component's own parameters (`colors`, `shape`, `border`, `contentPadding`, `elevation`, slots) so it looks exactly like the design. Do not rebuild from `Box`/`Row`/`Column` what M3 already provides — you lose 48dp touch targets, state layers, focus handling and accessibility semantics. Follow the "Design System Components — Material 3 First" section of **kmp-compose-components**.
+
+- **Feature code never calls M3 directly** for these elements — it uses the `Marky*` wrapper. M3 is an implementation detail of `:core:designsystem`.
+- **Theme:** `MarkyTheme` wraps `MaterialTheme` and feeds it from the design tokens (`designs/marky/tokens.js`, light + dark) so stock M3 components pick up the right colours automatically. Tokens with no M3 role live in a `MarkyExtendedColors` `CompositionLocal`.
+- **Platform look:** the designs show iOS and Android variants of some components. Use the **same M3 base on both platforms** and switch only parameters (shape, colours, text style, icon) based on the platform. Do not use native UIKit/SwiftUI views. If a design variant can't be reached through M3 parameters, flag it.
+- **Raw-primitive fallback** only where M3 has no structural equivalent (marked *fallback* below). Say why in a KDoc comment.
+
+| Token | M3 `ColorScheme` role |
+|---|---|
+| `paper` | `background`, `surface` |
+| `ink` / `ink-muted` | `onBackground`, `onSurface` / `onSurfaceVariant` |
+| `surface` | `surfaceContainerLow`, `surfaceContainer`, `surfaceContainerHigh` (sheets, menus, dialogs) |
+| `surface-2` | `surfaceContainerHighest`, `surfaceVariant` (search bar, segmented track, filled fields) |
+| `line` / `line-strong` | `outlineVariant` / `outline` |
+| `accent` / `on-accent` | `primary` / `onPrimary` |
+| `accent-container` / `on-accent-container` | `primaryContainer` / `onPrimaryContainer` (also `secondaryContainer`/`onSecondaryContainer` for selected chips & segments) |
+| `danger` / `on-danger` | `error` / `onError` |
+| `inverse-surface` / `inverse-on` / `inverse-accent` | `inverseSurface` / `inverseOnSurface` / `inversePrimary` (snackbar) |
+| `scrim` | `scrim` |
+| `ink-2`, `surface-3`, `accent-soft`, `syntax`, `comment-bg`, `comment-fg`, `comment-mark`, `selection`, `success`, `warning` | `MarkyExtendedColors` |
+
+Type: map the token type scale onto `Typography` (`displayLarge`, `headlineMedium`, `titleLarge/Medium/Small`, `bodyLarge/Medium/Small`, `labelLarge/Medium/Small`). Put extra styles (`bodyLargeItalic`, `caption`, `codeMedium`, `syntaxSmall`) in a `MarkyTypography` extension. Shapes: map radius tokens onto `Shapes` (`extraSmall`=xs … `extraLarge`=xxl).
+
+| Design component | Material 3 base to wrap |
+|---|---|
+| `MarkyButton` (filled / tonal / outlined / text / destructive, loading) | `Button` / `FilledTonalButton` / `OutlinedButton` / `TextButton` / `Button` with `error` colours; loading = `CircularProgressIndicator` in the content slot |
+| `MarkyIconButton` | `IconButton`; selected = `FilledTonalIconToggleButton` |
+| `NewNoteButton` | Android: `ExtendedFloatingActionButton`; iOS: `IconButton` inside `BottomAppBar` |
+| `FilterChip` | `FilterChip` |
+| `MarkySearchField` | `SearchBar` + `SearchBarDefaults.InputField` |
+| `MarkyTextField` | `OutlinedTextField` |
+| `MarkySwitch` | `Switch` |
+| `RadioOption` | `ListItem` + `RadioButton` inside a `Modifier.selectable` row |
+| `TaskCheckbox` | `Checkbox` |
+| `ModeSegmentedControl` | `SingleChoiceSegmentedButtonRow` + `SegmentedButton` |
+| `FormatButton` | `IconToggleButton` / `FilledTonalIconToggleButton` |
+| `FormatToolbar` | `Surface` (elevated) + scrollable `Row` of `FormatButton`s. Use M3 `HorizontalFloatingToolbar` if it's in the project's M3 version; ask before upgrading M3 for it |
+| `HeadingPicker`, `MarkyMenu` | `DropdownMenu` + `DropdownMenuItem` |
+| `CommentComposer` | `Card` + `OutlinedTextField` + `TextButton`/`Button` |
+| `MarkyTopBar` | `TopAppBar` (editor) / `LargeTopAppBar` (iOS large title) |
+| `NoteListItem` | `ListItem` (swipe actions via `SwipeToDismissBox`, only if approved) |
+| `SectionHeader` | `ListItem` overline / `Text` with `labelSmall` |
+| `MarkyBottomSheet` | `ModalBottomSheet` |
+| `ConfirmDialog` | `AlertDialog` |
+| `MarkySnackbar` | `Snackbar` in a `SnackbarHost` |
+| `EmptyState` | *fallback* `Column` of `Icon` + `Text` + `MarkyButton` |
+| `MarkdownSource` | *fallback* `BasicTextField` + `VisualTransformation` (M3 text fields add chrome the editor must not have) |
+| `MarkdownPreview`, `CommentNote`, `EditorStatusLine` | *fallback* `Text`/`AnnotatedString` layouts using M3 `Checkbox`, `Surface`, `Icon` inside |
+
 **Known spec ↔ design gaps — flag these; do not build them without a design/decision**
 - Spec needs, designs lack: **import button** (icon-only) + **import-error snackbar** on the list; **editable in-place title** on the Note screen; a **dedicated Search screen** (designs show search as an overlay of the list — confirm mapping); **sample notes** content; **Settings** screen.
 - Designs show, spec excludes or omits — **do not build without explicit approval**: **Split** mode; **PDF / HTML** export (export is `.md` only); **Undo after delete**; **strikethrough**; ⋯-sheet items **Table / Divider / Image**; **Comments** filter chip; offline banner/"saved on device" sync wording (the app is always local).
@@ -65,7 +116,7 @@ Marky is a **local-first notes app**: people write notes in Markdown, read them 
 | Concern | Choice |
 |---|---|
 | Language / platform | Kotlin Multiplatform — Android + iOS targets only |
-| UI | **Compose Multiplatform** (JetBrains artifacts), Material 3 as base, themed with Marky tokens |
+| UI | **Compose Multiplatform** (JetBrains artifacts). Reusable components are **ready-made Material 3 components wrapped and styled to the designs** (see §2); `MaterialTheme` is fed from the Marky tokens |
 | Markdown | **`org.jetbrains:markdown`** — the official JetBrains Markdown parser (parse AST → highlight source & render preview). No other markdown library. |
 | Architecture | Clean Architecture + **MVI** (State / Action / Event, ViewModel, Root/Screen split, `SavedStateHandle`) |
 | Navigation | Type-safe Compose Navigation (JetBrains) with `@Serializable` routes |
@@ -183,6 +234,7 @@ A unit of work is done only when **all** of these hold:
 6. Behaviour matches the spec + agreed extensions; nothing out-of-scope was built.
 7. Module dependency rules respected; code lives where §4 says.
 8. No hardcoded colours, dimensions, fonts or user-facing strings (tokens + string resources).
+   Reusable components wrap the mapped Material 3 component (§2), and feature code uses only the `Marky*` wrappers.
 9. Committed via GitFlow (§9) with a clean `git status`.
 
 Report results honestly: if a build or test fails, say so with the output.
