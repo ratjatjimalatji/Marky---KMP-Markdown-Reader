@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marky Design System</title>
+<meta name="description" content="Quiet Paper design system, screen gallery and interactive prototype for the Marky markdown editor (iOS and Android phones).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
+<script src="tokens.js"></script>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="site-h">
+  <div class="site-h-in">
+    <a class="brand" href="#proto" aria-label="Marky home"><span class="logo">M</span><span><b>Marky</b><small>Quiet Paper · v3</small></span></a>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="proto">Prototype</button>
+      <button role="tab" data-tab="screens">Screens</button>
+      <button role="tab" data-tab="ds">Design system</button>
+    </nav>
+    <div class="toggles">
+      <div class="site-seg" id="platSeg" role="group" aria-label="Platform"><button data-plat="ios">iOS</button><button data-plat="android">Android</button></div>
+      <div class="site-seg" id="themeSeg" role="group" aria-label="Theme"><button data-theme-set="light" aria-label="Light theme">Light</button><button data-theme-set="dark" aria-label="Dark theme">Dark</button></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="tab-panel" id="tab-proto" role="tabpanel" aria-label="Prototype">
+    <div class="proto">
+      <div class="proto-stage"><div id="protoPhone"></div><p class="proto-cap" id="protoCap"></p></div>
+      <aside class="panel" id="panel" aria-label="Prototype controls"></aside>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-screens" role="tabpanel" aria-label="Screens" hidden>
+    <div class="page-intro">
+      <h1>Screens &amp; variants</h1>
+      <p>Every screen and state, rendered from the same components the prototype uses. Switch platform and theme at the top. Use <b>Open in prototype</b> to try any state.</p>
+    </div>
+    <div id="gallery"></div>
+  </section>
+
+  <section class="tab-panel" id="tab-ds" role="tabpanel" aria-label="Design system" hidden>
+    <div class="ds">
+      <nav class="ds-nav" id="dsNav" aria-label="Design system contents"></nav>
+      <div class="ds-main" id="ds"></div>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

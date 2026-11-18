@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marky Quiet Paper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{ --page:#EFEAE1; --ink:#2B2620; --muted:#7D7366; --line:#DDD4C6; --card:#FAF6EF; }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --page:#161412; --ink:#ECE6DC; --muted:#A39888; --line:#2E2A25; --card:#1E1B18; }
+}
+:root[data-theme="dark"]{ --page:#161412; --ink:#ECE6DC; --muted:#A39888; --line:#2E2A25; --card:#1E1B18; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5;padding:0 16px 80px}
+.wrap{max-width:1240px;margin:0 auto}
+header{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+header .tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header h1{font-family:Newsreader,serif;font-size:38px;font-weight:600;letter-spacing:-.01em;margin:4px 0 8px}
+header p{color:var(--muted);max-width:760px}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:28px 0;border-bottom:1px solid var(--line)}
+@media (max-width:900px){.spec{grid-template-columns:1fr}}
+.spec h3{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:8px}
+.spec ul{padding-left:18px;font-size:14px}
+.spec li{margin:3px 0}
+.spec code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--card);border:1px solid var(--line);padding:0 4px;border-radius:4px}
+.tools{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;font-size:13px;align-items:center}
+.tools .g{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
+.tools .k{font-weight:600;text-align:center;min-width:24px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.sw{display:flex;align-items:center;gap:6px;font-size:12px;font-family:"JetBrains Mono",monospace;color:var(--muted)}
+.sw i{width:18px;height:18px;border-radius:5px;border:1px solid var(--line);display:inline-block}
+h2.plat{font-family:Newsreader,serif;font-size:26px;font-weight:600;margin:48px 0 24px;display:flex;gap:10px;align-items:baseline}
+h2.plat small{font-family:Inter;font-size:13px;color:var(--muted);font-weight:400}
+.phones{display:flex;gap:30px;flex-wrap:wrap;justify-content:center}
+.ph-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;width:272px}
+.ph-label{font-size:12.5px;font-weight:600}
+.ph-note{font-size:12px;color:var(--muted);text-align:center;margin-top:-6px}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+
+/* ---------- phone frame ---------- */
+.phone{--bg:#F7F3EC;--fg:#2B2620;--mut:#8C8274;--acc:#B4532A;--ln:#E6DED1;--srf:#FFFDF8;--syn:#C9A48C;--hl:#FBE7B5;
+  width:272px;height:580px;position:relative;overflow:hidden;background:var(--bg);color:var(--fg);font-family:Inter,sans-serif;
+  box-shadow:0 0 0 9px #111,0 0 0 10px #333,0 20px 40px rgba(0,0,0,.22);display:flex;flex-direction:column}
+.phone.ios{border-radius:44px}.phone.and{border-radius:30px}
+.phone.ios::before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:84px;height:24px;background:#000;border-radius:14px;z-index:9}
+.phone.and::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:11px;height:11px;background:#000;border-radius:50%;z-index:9}
+.sb{height:40px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:12px;font-weight:600}
+.and .sb{height:32px;padding:0 18px;font-size:11px;font-weight:500}
+.sb .ic{display:flex;gap:4px;align-items:center}
+.sb .ic span{width:14px;height:8px;border:1.5px solid currentColor;border-radius:2px}
+.sb .ic em{width:10px;height:8px;background:currentColor;clip-path:polygon(0 100%,100% 0,100% 100%)}
+.homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:100px;height:4px;border-radius:3px;background:var(--fg);opacity:.85;z-index:8}
+.and .homebar{width:72px;height:3px;bottom:6px;opacity:.5}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.scroll{flex:1;position:relative;overflow:hidden}
+
+/* library */
+.ios-nav{display:flex;justify-content:space-between;padding:4px 18px;color:var(--acc);font-size:14px}
+.lt{font-family:Newsreader,serif;font-size:32px;font-weight:600;padding:2px 18px 8px}
+.search{margin:0 16px 10px;background:#EDE6DA;border-radius:10px;padding:7px 10px;font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
+.search svg{width:15px;height:15px}
+.grp{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);padding:10px 18px 4px}
+.row{padding:10px 18px;border-bottom:1px solid var(--ln)}
+.row h4{font-family:Newsreader,serif;font-size:16px;font-weight:600}
+.row p{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .meta{font-size:10.5px;color:var(--mut);margin-top:2px;display:flex;gap:6px;align-items:center}
+.row .cm{color:var(--acc);display:inline-flex;gap:2px;align-items:center}
+.row .cm svg{width:11px;height:11px}
+.ios-bottom{position:absolute;bottom:0;left:0;right:0;height:64px;background:rgba(247,243,236,.94);border-top:1px solid var(--ln);display:flex;justify-content:space-between;padding:10px 22px;font-size:11px;color:var(--mut)}
+.and-bar{display:flex;align-items:center;gap:14px;padding:8px 16px}
+.and-bar .t{font-family:Newsreader,serif;font-size:22px;font-weight:600;flex:1}
+.and-search{margin:4px 16px 10px;background:#EDE6DA;border-radius:28px;padding:10px 16px;font-size:13px;color:var(--mut);display:flex;gap:10px;align-items:center}
+.fab{position:absolute;right:16px;bottom:30px;background:#F2D9CB;color:#5A220C;border-radius:16px;padding:14px 18px;font-weight:600;font-size:13px;display:flex;gap:8px;align-items:center;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+
+/* editor chrome */
+.ed-top{display:flex;justify-content:space-between;align-items:center;padding:4px 16px;color:var(--acc);font-size:14px}
+.ed-top .mid{color:var(--mut);font-size:11px}
+.ed-top .r{display:flex;gap:14px}
+.and .ed-top{color:var(--fg);padding:6px 16px}
+.seg{display:flex;margin:4px 16px 6px;background:#EBE3D6;border-radius:9px;padding:2px;font-size:11.5px;font-weight:500}
+.seg span{flex:1;text-align:center;padding:4px 0;border-radius:7px;color:var(--mut)}
+.seg .on{background:var(--srf);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.and .seg{background:none;border:1px solid #CFC4B4;border-radius:999px;padding:0;overflow:hidden}
+.and .seg span{border-radius:0;padding:5px 0}
+.and .seg span+span{border-left:1px solid #CFC4B4}
+.and .seg .on{background:#F2D9CB;color:#5A220C;box-shadow:none}
+
+/* markdown source with paper syntax highlighting */
+.src{padding:4px 20px;font-family:Newsreader,serif;font-size:14.5px;line-height:1.6}
+.src .s{color:var(--syn);font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:400}
+.src .h1{font-size:23px;font-weight:600;line-height:1.25;margin:2px 0 6px}
+.src .h2{font-size:18px;font-weight:600;margin:8px 0 2px}
+.src .p{margin-bottom:6px}
+.src .lnk{color:var(--acc);text-decoration:underline;text-decoration-color:#E3B9A2}
+.src .cmt{background:var(--hl);border-radius:3px;padding:0 2px;font-family:Inter;font-size:11.5px;color:#6F5A1F}
+.src .cmt .s{color:#B79A4C;font-size:10.5px}
+.src .ic{font-family:"JetBrains Mono",monospace;font-size:12px;background:#EDE6DA;border-radius:4px;padding:0 3px}
+.src .sel{background:#F3CDB8;border-radius:2px}
+.src .li{padding-left:2px}
+.caret{display:inline-block;width:1.5px;height:16px;background:var(--acc);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* formatting toolbar (from B) */
+.fmt{position:absolute;left:8px;right:8px;bottom:196px;height:42px;background:var(--srf);border:1px solid var(--ln);border-radius:14px;box-shadow:0 4px 14px rgba(70,50,20,.12);display:flex;align-items:center;padding:0 4px;z-index:5}
+.and .fmt{border-radius:12px;left:6px;right:6px}
+.fmt .t{min-width:30px;height:32px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;border-radius:8px;color:var(--fg)}
+.fmt .t svg{width:17px;height:17px}
+.fmt .t.on{background:#F2D9CB;color:#5A220C}
+.fmt .t.hd{min-width:36px;font-family:Newsreader,serif;font-size:15px}
+.fmt .t.hd sub{font-size:8px;margin-left:1px}
+.fmt .div{width:1px;height:20px;background:var(--ln);margin:0 2px}
+.fmt .fade{flex:1}
+.fmt .more{color:var(--acc)}
+.kb{position:absolute;left:0;right:0;bottom:0;height:188px;background:#D6D0C6;padding:10px 3px}
+.and .kb{background:#E9E2D6}
+.kb .k-row{display:flex;gap:4px;justify-content:center;margin-bottom:8px}
+.kb .k-row i{display:block;width:22px;height:34px;background:#fff;border-radius:5px;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.kb .k-row i.w{width:120px}
+
+/* heading popover */
+.pop{position:absolute;left:12px;bottom:244px;width:190px;background:var(--srf);border:1px solid var(--ln);border-radius:14px;box-shadow:0 10px 28px rgba(60,40,20,.2);padding:5px;z-index:6}
+.pop .o{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:9px;font-family:Newsreader,serif}
+.pop .o.on{background:#F7EBE3}
+.pop .o .m{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--syn);width:26px}
+.pop .o.on .chk{margin-left:auto;color:var(--acc);font-family:Inter;font-size:13px}
+
+/* comment card */
+.cbox{position:absolute;left:12px;right:12px;bottom:244px;background:var(--srf);border:1px solid var(--ln);border-radius:14px;box-shadow:0 10px 28px rgba(60,40,20,.2);padding:10px 12px;z-index:6;font-size:12px}
+.cbox .q{font-family:Newsreader,serif;font-style:italic;color:var(--mut);border-left:2px solid var(--hl);padding-left:8px;margin-bottom:8px;font-size:13px}
+.cbox .in{border:1px solid var(--acc);border-radius:9px;padding:7px 9px;color:var(--fg)}
+.cbox .act{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11px;color:var(--mut)}
+.cbox .btn{background:var(--acc);color:#fff;font-weight:600;padding:5px 12px;border-radius:999px;font-size:12px}
+.and .cbox .btn{border-radius:10px}
+
+/* sheet */
+.scrim{position:absolute;inset:0;background:rgba(40,30,20,.32);z-index:6}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--srf);border-radius:18px 18px 0 0;z-index:7;padding:8px 16px 30px}
+.and .sheet{border-radius:28px 28px 0 0;background:#FBF4EC}
+.sheet .grab{width:36px;height:4px;border-radius:2px;background:#D5CBBB;margin:0 auto 10px}
+.sheet h5{font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.sheet h5 span{color:var(--acc);font-size:13px;font-weight:500}
+.sheet .cap{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin:10px 0 6px}
+.sheet .gridt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sheet .cell{background:#F3EDE3;border-radius:11px;padding:8px 2px 6px;text-align:center;font-size:9.5px;color:var(--mut)}
+.and .sheet .cell{background:#F1E6DA;border-radius:14px}
+.sheet .cell b{display:block;font-size:14px;color:var(--fg);margin-bottom:2px;font-weight:600;height:20px;line-height:20px}
+.sheet .cell b svg{width:16px;height:16px;vertical-align:-3px}
+
+/* preview */
+.pv{padding:4px 22px;font-family:Newsreader,serif;font-size:15px;line-height:1.6}
+.pv h1{font-size:25px;font-weight:600;line-height:1.2;margin:4px 0 10px}
+.pv h2{font-size:19px;font-weight:600;margin:12px 0 4px}
+.pv p{margin-bottom:8px}
+.pv a{color:var(--acc)}
+.pv .mark{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+.pv .note{display:flex;gap:6px;font-family:Inter;font-size:11px;color:#6F5A1F;background:#FDF3D6;border-radius:10px;padding:6px 9px;margin:-2px 0 10px}
+.pv .note svg{width:13px;height:13px;margin-top:1px;color:#B79A4C}
+.pv ul{padding-left:18px}
+.pv code{font-family:"JetBrains Mono",monospace;font-size:12px;background:#EDE6DA;border-radius:4px;padding:0 3px}
+.pv .chk{list-style:none;margin-left:-18px}
+.status{position:absolute;bottom:0;left:0;right:0;display:flex;gap:10px;font-size:10.5px;color:var(--mut);padding:8px 20px 24px;border-top:1px solid var(--ln);background:var(--bg)}
+.status .r{margin-left:auto;color:#5E8A5A}
+.and .status{padding-bottom:16px}
+.split-line{border-top:1px dashed #D5CBBB;margin:4px 0 0;font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);padding:4px 20px 0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="comment" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".8"/><circle cx="4.5" cy="12" r=".8"/><circle cx="4.5" cy="18" r=".8"/></symbol>
+  <symbol id="olist" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 5h1v3M4 11h2l-2 3h2M4 17h2v4H4M4 19h2"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="quote" viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zM14 17h3l2-4V7h-6v6h3z"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5-9 8"/></symbol>
+  <symbol id="table" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M3 15h18M9 5v14"/></symbol>
+  <symbol id="hr" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="indent" viewBox="0 0 24 24"><path d="M4 6h16M10 12h10M4 18h16M4 9l3 3-3 3"/></symbol>
+</svg>
+
+<div class="wrap">
+<header>
+  <div class="tag">Direction A · Draft 2</div>
+  <h1>Quiet Paper, with the Studio toolbar</h1>
+  <p>This keeps A's calm paper look, serif type and notes list. It adds B's editing power: an <b>Edit / Split / Preview</b> switch and a <b>floating formatting toolbar</b> above the keyboard. One tap adds a heading, bold or italic text, a comment, a link, a list and more. Markdown syntax stays visible but faded, so the page still reads like a finished document.</p>
+</header>
+
+<div class="spec">
+  <div>
+    <h3>Formatting toolbar (scrolls sideways)</h3>
+    <div class="tools">
+      <span class="k" style="font-family:Newsreader">H<sub style="font-size:8px">▾</sub></span><span>Heading picker: H1–H3 or paragraph</span><span class="g"># ## ###</span>
+      <span class="k">B</span><span>Bold: wraps the selection, or starts a pair at the cursor</span><span class="g">**text**</span>
+      <span class="k"><i>I</i></span><span>Italic</span><span class="g">*text*</span>
+      <span class="k"><s>S</s></span><span>Strikethrough</span><span class="g">~~text~~</span>
+      <span class="k">💬</span><span>Comment on the selection (hidden in exports)</span><span class="g">&lt;!-- --&gt;</span>
+      <span class="k">🔗</span><span>Link</span><span class="g">[text](url)</span>
+      <span class="k">•</span><span>Bullet list, then checklist and numbered list</span><span class="g">- / - [ ] / 1.</span>
+      <span class="k">⋯</span><span>Opens the full formatting sheet</span><span class="g"></span>
+    </div>
+  </div>
+  <div>
+    <h3>Behaviour</h3>
+    <ul>
+      <li>Buttons light up when the cursor is inside that format, for example <b>B</b> while you're in bold text. Tapping again removes it.</li>
+      <li>The <b>H</b> button shows the current level, for example H<sub>2</sub>.</li>
+      <li>Selecting text and tapping 💬 opens the comment box. Comments show highlighted in Edit and as margin notes in Preview.</li>
+      <li>Split view stacks the source on top and the live preview below.</li>
+      <li>The status line shows word count, comment count and save state.</li>
+      <li>Undo and redo sit in the top bar.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Palette & type</h3>
+    <div class="swatches">
+      <span class="sw"><i style="background:#F7F3EC"></i>paper</span>
+      <span class="sw"><i style="background:#2B2620"></i>ink</span>
+      <span class="sw"><i style="background:#B4532A"></i>accent</span>
+      <span class="sw"><i style="background:#C9A48C"></i>syntax</span>
+      <span class="sw"><i style="background:#FBE7B5"></i>comment</span>
+      <span class="sw"><i style="background:#F2D9CB"></i>active</span>
+    </div>
+    <ul style="margin-top:10px">
+      <li>Newsreader for content, Inter for UI, JetBrains Mono for syntax marks</li>
+      <li>iOS: segmented control, sheet with grabber, large titles</li>
+      <li>Android: Material 3 segmented button, modal bottom sheet, extended FAB</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================ iOS ============================ -->
+<h2 class="plat">iOS <small>iPhone · 6 screens</small></h2>
+<div class="phones">
+
+  <!-- 1 library -->
+  <div class="ph-wrap"><div class="phone ios">
+    <div class="sb"><span>9:41</span><span class="ic"><em></em><span></span></span></div>
+    <div class="scroll">
+      <div class="ios-nav"><span>Folders</span><span>Edit</span></div>
+      <div class="lt">Notes</div>
+      <div class="search"><svg class="i"><use href="#search"/></svg>Search</div>
+      <div class="grp">Pinned</div>
+      <div class="row"><h4>Book outline: Chapter 3</h4><p>The river had changed course twice that summer…</p><div class="meta">Today · 1,204 words <span class="cm"><svg class="i"><use href="#comment"/></svg>2</span></div></div>
+      <div class="grp">This week</div>
+      <div class="row"><h4>Meeting notes</h4><p>Ship beta on Friday. Review onboarding copy.</p><div class="meta">Mon · 312 words</div></div>
+      <div class="row"><h4>Reading list</h4><p>The Overstory, Piranesi, Klara and the Sun</p><div class="meta">Sun · 88 words</div></div>
+      <div class="row"><h4>Recipe: shakshuka</h4><p>Warm the oil, add onions and peppers…</p><div class="meta">Sat · 240 words</div></div>
+    </div>
+    <div class="ios-bottom"><span>4 notes</span><svg class="i" style="color:var(--acc)"><use href="#edit"/></svg></div>
+    <div class="homebar"></div>
+  </div><div class="ph-label">1 · Library</div><div class="ph-note">Shows the comment count on each note</div></div>
+
+  <!-- 2 edit + toolbar -->
+  <div class="ph-wrap"><div class="phone ios">
+    <div class="sb"><span>9:41</span><span class="ic"><em></em><span></span></span></div>
+    <div class="scroll">
+      <div class="ed-top"><span style="display:flex;align-items:center"><svg class="i"><use href="#back"/></svg>Notes</span><span class="r"><svg class="i"><use href="#undo"/></svg><svg class="i"><use href="#share"/></svg></span></div>
+      <div class="seg"><span class="on">Edit</span><span>Split</span><span>Preview</span></div>
+      <div class="src">
+        <div class="h1"><span class="s"># </span>Book outline</div>
+        <div class="h2"><span class="s">## </span>Chapter 3</div>
+        <div class="p">The river changed course <span class="s">**</span><b>twice</b><span class="s">**</span>▍ that summer.</div>
+      </div>
+    </div>
+    <div class="fmt">
+      <span class="t hd">H<sub>¶</sub></span><span class="t on">B</span><span class="t"><i>I</i></span><span class="t"><s>S</s></span>
+      <span class="div"></span>
+      <span class="t"><svg class="i"><use href="#comment"/></svg></span><span class="t"><svg class="i"><use href="#link"/></svg></span><span class="t"><svg class="i"><use href="#list"/></svg></span>
+      <span class="fade"></span><span class="t more"><svg class="i"><use href="#more"/></svg></span>
+    </div>
+    <div class="kb"><div class="k-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k-row"><i></i><i class="w"></i><i></i></div></div>
+    <div class="homebar"></div>
+  </div><div class="ph-label">2 · Edit + toolbar</div><div class="ph-note">B is active because the cursor is inside bold text</div></div>
+
+  <!-- 3 heading picker -->
+  <div class="ph-wrap"><div class="phone ios">
+    <div class="sb"><span>9:41</span><span class="ic"><em></em><span></span></span></div>
+    <div class="scroll">
+      <div class="ed-top"><span style="display:flex;align-items:center"><svg class="i"><use href="#back"/></svg>Notes</span><span class="r"><svg class="i"><use href="#undo"/></svg><svg class="i"><use href="#share"/></svg></span></div>
+      <div class="seg"><span class="on">Edit</span><span>Split</span><span>Preview</span></div>
+      <div class="src">
+        <div class="h1"><span class="s"># </span>Book outline</div>
+        <div class="h2"><span class="s">## </span>Chapter 3▍</div>
+        <div class="p">The river changed course <span class="s">**</span><b>twice</b><span class="s">**</span> that summer.</div>
+      </div>
+    </div>
+    <div class="pop">
+      <div class="o"><span class="m">#</span><span style="font-size:19px;font-weight:600">Heading 1</span></div>
+      <div class="o on"><span class="m">##</span><span style="font-size:16px;font-weight:600">Heading 2</span><span class="chk">✓</span></div>
+      <div class="o"><span class="m">###</span><span style="font-size:14px;font-weight:600">Heading 3</span></div>
+      <div class="o"><span class="m">¶</span><span style="font-size:13.5px">Paragraph</span></div>
+    </div>
+    <div class="fmt">
+      <span class="t hd on">H<sub>2</sub></span><span class="t">B</span><span class="t"><i>I</i></span><span class="t"><s>S</s></span>
+      <span class="div"></span>
+      <span class="t"><svg class="i"><use href="#comment"/></svg></span><span class="t"><svg class="i"><use href="#link"/></svg></span><span class="t"><svg class="i"><use href="#list"/></svg></span>
+      <span class="fade"></span><span class="t more"><svg class="i"><use href="#more"/></svg></span>
+    </div>
+    <div class="kb"><div class="k-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k-row"><i></i><i class="w"></i><i></i></div></div>
+    <div class="homebar"></div>
+  </div><div class="ph-label">3 · Heading picker</div><div class="ph-note">Tap H for levels; long-press cycles through them</div></div>
+
+  <!-- 4 add comment -->
+  <div class="ph-wrap"><div class="phone ios">
+    <div class="sb"><span>9:41</span><span class="ic"><em></em><span></span></span></div>
+    <div class="scroll">
+      <div class="ed-top"><span style="display:flex;align-items:center"><svg class="i"><use href="#back"/></svg>Notes</span><span class="r"><svg class="i"><use href="#undo"/></svg><svg class="i"><use href="#share"/></svg></span></div>
+      <div class="seg"><span class="on">Edit</span><span>Split</span><span>Preview</span></div>
+      <div class="src">
+        <div class="h2" style="margin-top:2px"><span class="s">## </span>Chapter 3</div>
+        <div class="p">The river changed course <span class="s">**</span><b>twice</b><span class="s">**</span> that summer, and <span class="sel">nobody in the village could say why</span>.</div>
+      </div>
+    </div>
+    <div class="cbox">
+      <div class="q">"nobody in the village could say why"</div>
+      <div class="in">Foreshadow the dam upstream here?▍</div>
+      <div class="act"><span>Saved as &lt;!-- comment --&gt;</span><span class="btn">Add</span></div>
+    </div>
+    <div class="fmt">
+      <span class="t hd">H<sub>¶</sub></span><span class="t">B</span><span class="t"><i>I</i></span><span class="t"><s>S</s></span>
+      <span class="div"></span>
+      <span class="t on"><svg class="i"><use href="#comment"/></svg></span><span class="t"><svg class="i"><use href="#link"/></svg></span><span class="t"><svg class="i"><use href="#list"/></svg></span>
+      <span class="fade"></span><span class="t more"><svg class="i"><use href="#more"/></svg></span>
+    </div>
+    <div class="kb"><div class="k-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k-row"><i></i><i class="w"></i><i></i></div></div>
+    <div class="homebar"></div>
+  </div><div class="ph-label">4 · Add comment</div><div class="ph-note">Select text, tap 💬, write the note</div></div>
+
+  <!-- 5 full sheet -->
+  <div class="ph-wrap"><div class="phone ios">
+    <div class="sb"><span>9:41</span><span class="ic"><em></em><span></span></span></div>
+    <div class="scroll">
+      <div class="ed-top"><span style="display:flex;align-items:center"><svg class="i"><use href="#back"/></svg>Notes</span><span class="r"><svg class="i"><use href="#undo"/></svg><svg class="i"><use href="#share"/></svg></span></div>
+      <div class="seg"><span class="on">Edit</span><span>Split</span><span>Preview</span></div>
+      <div class="src">
+        <div class="h1"><span class="s"># </span>Book outline</div>
+        <div class="h2"><span class="s">## </span>Chapter 3</div>
+        <div class="p">The river changed course <span class="s">**</span><b>twice</b><span class="s">**</span> that summer.</div>
+      </div>
+    </div>
+    <div class="scrim"></div>
+    <div class="sheet">
+      <div class="grab"></div>
+      <h5>Format <span>Done</span></h5>
+      <div class="cap">Text</div>
+      <div class="gridt">
+        <div class="cell"><b style="font-family:Newsreader">H1</b>Heading 1</div><div class="cell"><b style="font-family:Newsreader">H2</b>Heading 2</div><div class="cell"><b style="font-family:Newsreader">H3</b>Heading 3</div><div class="cell"><b>B</b>Bold</div>
+        <div class="cell"><b><i>I</i></b>Italic</div><div class="cell"><b><s>S</s></b>Strike</div><div class="cell"><b><svg class="i"><use href="#code"/></svg></b>Code</div><div class="cell"><b><svg class="i"><use href="#comment"/></svg></b>Comment</div>
+      </div>
+      <div class="cap">Blocks</div>
+      <div class="gridt">
+        <div class="cell"><b><svg class="i"><use href="#list"/></svg></b>Bullets</div><div class="cell"><b><svg class="i"><use href="#olist"/></svg></b>Numbered</div><div class="cell"><b><svg class="i"><use href="#check"/></svg></b>Checklist</div><div class="cell"><b><svg class="i"><use href="#quote"/></svg></b>Quote</div>
+        <div class="cell"><b style="font-family:JetBrains Mono;font-size:11px">```</b>Code block</div><div class="cell"><b><svg class="i"><use href="#table"/></svg></b>Table</div><div class="cell"><b><svg class="i"><use href="#hr"/></svg></b>Divider</div><div class="cell"><b><svg class="i"><use href="#image"/></svg></b>Image</div>
+      </div>
+    </div>
+    <div class="homebar"></div>
+  </div><div class="ph-label">5 · All formats (⋯)</div><div class="ph-note">Every markdown element in one sheet</div></div>
+
+  <!-- 6 split -->
+  <div class="ph-wrap"><div class="phone ios">
+    <div class="sb"><span>9:41</span><span class="ic"><em></em><span></span></span></div>
+    <div class="scroll">
+      <div class="ed-top"><span style="display:flex;align-items:center"><svg class="i"><use href="#back"/></svg>Notes</span><span class="r"><svg class="i"><use href="#undo"/></svg><svg class="i"><use href="#share"/></svg></span></div>
+      <div class="seg"><span>Edit</span><span class="on">Split</span><span>Preview</span></div>
+      <div class="src" style="font-size:13.5px">
+        <div class="h2" style="margin-top:0"><span class="s">## </span>Chapter 3</div>
+        <div class="p">The river changed course <span class="s">**</span><b>twice</b><span class="s">**</span> that summer, and nobody could say why. <span class="cmt"><span class="s">&lt;!-- </span>dam upstream?<span class="s"> --&gt;</span></span></div>
+        <div class="li"><span class="s">- </span>See <span class="s">[</span><span class="lnk">map</span><span class="s">](./map.png)</span></div>
+      </div>
+      <div class="split-line">Preview</div>
+      <div class="pv" style="font-size:14px">
+        <h2 style="margin-top:4px">Chapter 3</h2>
+        <p>The river changed course <b>twice</b> that summer, and <span class="mark">nobody could say why</span>.</p>
+        <div class="note"><svg class="i"><use href="#comment"/></svg>dam upstream?</div>
+        <ul><li>See <a href="#">map</a></li></ul>
+      </div>
+    </div>
+    <div class="status"><span>1,204 words</span><span>2 comments</span><span class="r">● Saved</span></div>
+    <div class="homebar"></div>
+  </div><div class="ph-label">6 · Split view</div><div class="ph-note">Comments are highlighted in the source and shown as notes in the preview</div></div>
+</div>
+
+<!-- ============================ Android ============================ -->
+<h2 class="plat">Android <small>Phone · Material 3</small></h2>
+<div class="phones">
+
+  <!-- 1 library -->
+  <div class="ph-wrap"><div class="phone and">
+    <div class="sb"><span>9:41</span><span class="ic"><em></em><span></span></span></div>
+    <div class="scroll">
+      <div class="and-bar"><svg class="i"><use href="#menu"/></svg><span class="t">Marky</span><svg class="i"><use href="#more"/></svg></div>
+      <div class="and-search"><svg class="i"><use href="#search"/></svg>Search notes</div>
+      <div class="grp">Pinned</div>
+      <div class="row"><h4>Book outline: Chapter 3</h4><p>The river had changed course twice that summer…</p><div class="meta">Today · 1,204 words <span class="cm"><svg class="i"><use href="#comment"/></svg>2</span></div></div>
+      <div class="grp">This week</div>
+      <div class="row"><h4>Meeting notes</h4><p>Ship beta on Friday. Review onboarding copy.</p><div class="meta">Mon · 312 words</div></div>
+      <div class="row"><h4>Reading list</h4><p>The Overstory, Piranesi, Klara and the Sun</p><div class="meta">Sun · 88 words</div></div>
+      <div class="row"><h4>Recipe: shakshuka</h4><p>Warm the oil, add onions and peppers…</p><div class="meta">Sat · 240 words</div></div>
+    </div>
+    <div class="fab"><svg class="i"><use href="#edit"/></svg>New note</div>
+    <div class="homebar"></div>
+  </div><div class="ph-label">1 · Library</div><div class="ph-note">Extended FAB, search bar</div></div>
+
+  <!-- 2 edit + toolbar -->
+  <div class="ph-wrap"><div class="phone and">
+    <div class="sb"><span>9:41</span><span class="ic"><em></em><span></span></span></div>
+    <div class="scroll">
+      <div class="ed-top"><svg class="i"><use href="#back"/></svg><span class="r"><svg class="i"><use href="#undo"/></svg><svg class="i"><use href="#share"/></svg><svg class="i"><use href="#more"/></svg></span></div>
+      <div class="seg"><span class="on">✓ Edit</span><span>Split</span><span>Preview</span></div>
+      <div class="src">
+        <div class="h1"><span class="s"># </span>Book outline</div>
+        <div class="h2"><span class="s">## </span>Chapter 3</div>
+        <div class="p">The river changed course <span class="s">**</span><b>twice</b><span class="s">**</span>▍ that summer.</div>
+      </div>
+    </div>
+    <div class="fmt">
+      <span class="t hd">H<sub>¶</sub></span><span class="t on">B</span><span class="t"><i>I</i></span><span class="t"><s>S</s></span>
+      <span class="div"></span>
+      <span class="t"><svg class="i"><use href="#comment"/></svg></span><span class="t"><svg class="i"><use href="#link"/></svg></span><span class="t"><svg class="i"><use href="#list"/></svg></span>
+      <span class="fade"></span><span class="t more"><svg class="i"><use href="#more"/></svg></span>
+    </div>
+    <div class="kb"><div class="k-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k-row"><i></i><i class="w"></i><i></i></div></div>
+    <div class="homebar"></div>
+  </div><div class="ph-label">2 · Edit + toolbar</div><div class="ph-note">M3 segmented button with checkmark</div></div>
+
+  <!-- 3 heading picker -->
+  <div class="ph-wrap"><div class="phone and">
+    <div class="sb"><span>9:41</span><span class="ic"><em></em><span></span></span></div>
+    <div class="scroll">
+      <div class="ed-top"><svg class="i"><use href="#back"/></svg><span class="r"><svg class="i"><use href="#undo"/></svg><svg class="i"><use href="#share"/></svg><svg class="i"><use href="#more"/></svg></span></div>
+      <div class="seg"><span class="on">✓ Edit</span><span>Split</span><span>Preview</span></div>
+      <div class="src">
+        <div class="h1"><span class="s"># </span>Book outline</div>
+        <div class="h2"><span class="s">## </span>Chapter 3▍</div>
+        <div class="p">The river changed course <span class="s">**</span><b>twice</b><span class="s">**</span> that summer.</div>
+      </div>
+    </div>
+    <div class="pop" style="border-radius:6px;padding:6px 0">
+      <div class="o" style="border-radius:0"><span class="m">#</span><span style="font-size:19px;font-weight:600">Heading 1</span></div>
+      <div class="o on" style="border-radius:0"><span class="m">##</span><span style="font-size:16px;font-weight:600">Heading 2</span><span class="chk">✓</span></div>
+      <div class="o" style="border-radius:0"><span class="m">###</span><span style="font-size:14px;font-weight:600">Heading 3</span></div>
+      <div class="o" style="border-radius:0"><span class="m">¶</span><span style="font-size:13.5px">Paragraph</span></div>
+    </div>
+    <div class="fmt">
+      <span class="t hd on">H<sub>2</sub></span><span class="t">B</span><span class="t"><i>I</i></span><span class="t"><s>S</s></span>
+      <span class="div"></span>
+      <span class="t"><svg class="i"><use href="#comment"/></svg></span><span class="t"><svg class="i"><use href="#link"/></svg></span><span class="t"><svg class="i"><use href="#list"/></svg></span>
+      <span class="fade"></span><span class="t more"><svg class="i"><use href="#more"/></svg></span>
+    </div>
+    <div class="kb"><div class="k-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k-row"><i></i><i class="w"></i><i></i></div></div>
+    <div class="homebar"></div>
+  </div><div class="ph-label">3 · Heading picker</div><div class="ph-note">M3 dropdown menu</div></div>
+
+  <!-- 4 comment -->
+  <div class="ph-wrap"><div class="phone and">
+    <div class="sb"><span>9:41</span><span class="ic"><em></em><span></span></span></div>
+    <div class="scroll">
+      <div class="ed-top"><svg class="i"><use href="#back"/></svg><span class="r"><svg class="i"><use href="#undo"/></svg><svg class="i"><use href="#share"/></svg><svg class="i"><use href="#more"/></svg></span></div>
+      <div class="seg"><span class="on">✓ Edit</span><span>Split</span><span>Preview</span></div>
+      <div class="src">
+        <div class="h2" style="margin-top:2px"><span class="s">## </span>Chapter 3</div>
+        <div class="p">The river changed course <span class="s">**</span><b>twice</b><span class="s">**</span> that summer, and <span class="sel">nobody in the village could say why</span>.</div>
+      </div>
+    </div>
+    <div class="cbox" style="border-radius:16px">
+      <div class="q">"nobody in the village could say why"</div>
+      <div class="in" style="border-radius:4px">Foreshadow the dam upstream here?▍</div>
+      <div class="act"><span>Saved as &lt;!-- comment --&gt;</span><span class="btn">Add</span></div>
+    </div>
+    <div class="fmt">
+      <span class="t hd">H<sub>¶</sub></span><span class="t">B</span><span class="t"><i>I</i></span><span class="t"><s>S</s></span>
+      <span class="div"></span>
+      <span class="t on"><svg class="i"><use href="#comment"/></svg></span><span class="t"><svg class="i"><use href="#link"/></svg></span><span class="t"><svg class="i"><use href="#list"/></svg></span>
+      <span class="fade"></span><span class="t more"><svg class="i"><use href="#more"/></svg></span>
+    </div>
+    <div class="kb"><div class="k-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k-row"><i></i><i class="w"></i><i></i></div></div>
+    <div class="homebar"></div>
+  </div><div class="ph-label">4 · Add comment</div><div class="ph-note">Outlined text field</div></div>
+
+  <!-- 5 sheet -->
+  <div class="ph-wrap"><div class="phone and">
+    <div class="sb"><span>9:41</span><span class="ic"><em></em><span></span></span></div>
+    <div class="scroll">
+      <div class="ed-top"><svg class="i"><use href="#back"/></svg><span class="r"><svg class="i"><use href="#undo"/></svg><svg class="i"><use href="#share"/></svg><svg class="i"><use href="#more"/></svg></span></div>
+      <div class="seg"><span class="on">✓ Edit</span><span>Split</span><span>Preview</span></div>
+      <div class="src">
+        <div class="h1"><span class="s"># </span>Book outline</div>
+        <div class="h2"><span class="s">## </span>Chapter 3</div>
+      </div>
+    </div>
+    <div class="scrim"></div>
+    <div class="sheet">
+      <div class="grab"></div>
+      <h5>Format</h5>
+      <div class="cap">Text</div>
+      <div class="gridt">
+        <div class="cell"><b style="font-family:Newsreader">H1</b>Heading 1</div><div class="cell"><b style="font-family:Newsreader">H2</b>Heading 2</div><div class="cell"><b style="font-family:Newsreader">H3</b>Heading 3</div><div class="cell"><b>B</b>Bold</div>
+        <div class="cell"><b><i>I</i></b>Italic</div><div class="cell"><b><s>S</s></b>Strike</div><div class="cell"><b><svg class="i"><use href="#code"/></svg></b>Code</div><div class="cell"><b><svg class="i"><use href="#comment"/></svg></b>Comment</div>
+      </div>
+      <div class="cap">Blocks</div>
+      <div class="gridt">
+        <div class="cell"><b><svg class="i"><use href="#list"/></svg></b>Bullets</div><div class="cell"><b><svg class="i"><use href="#olist"/></svg></b>Numbered</div><div class="cell"><b><svg class="i"><use href="#check"/></svg></b>Checklist</div><div class="cell"><b><svg class="i"><use href="#quote"/></svg></b>Quote</div>
+        <div class="cell"><b style="font-family:JetBrains Mono;font-size:11px">```</b>Code block</div><div class="cell"><b><svg class="i"><use href="#table"/></svg></b>Table</div><div class="cell"><b><svg class="i"><use href="#hr"/></svg></b>Divider</div><div class="cell"><b><svg class="i"><use href="#image"/></svg></b>Image</div>
+      </div>
+    </div>
+    <div class="homebar"></div>
+  </div><div class="ph-label">5 · All formats (⋯)</div><div class="ph-note">M3 modal bottom sheet</div></div>
+
+  <!-- 6 preview -->
+  <div class="ph-wrap"><div class="phone and">
+    <div class="sb"><span>9:41</span><span class="ic"><em></em><span></span></span></div>
+    <div class="scroll">
+      <div class="ed-top"><svg class="i"><use href="#back"/></svg><span class="r"><svg class="i"><use href="#edit"/></svg><svg class="i"><use href="#share"/></svg><svg class="i"><use href="#more"/></svg></span></div>
+      <div class="seg"><span>Edit</span><span>Split</span><span class="on">✓ Preview</span></div>
+      <div class="pv">
+        <h1>Book outline</h1>
+        <h2>Chapter 3</h2>
+        <p>The river changed course <b>twice</b> that summer, and <span class="mark">nobody in the village could say why</span>.</p>
+        <div class="note"><svg class="i"><use href="#comment"/></svg>Foreshadow the dam upstream here?</div>
+        <ul>
+          <li class="chk">☑ Introduce the ferryman</li>
+          <li class="chk">☐ Flashback to the flood</li>
+        </ul>
+        <p style="margin-top:8px">Run <code>export --pdf</code> when done.</p>
+      </div>
+    </div>
+    <div class="status"><span>1,204 words</span><span>2 comments</span><span class="r">● Saved</span></div>
+    <div class="homebar"></div>
+  </div><div class="ph-label">6 · Preview</div><div class="ph-note">Read-only view with margin notes; you can tick checklists here</div></div>
+</div>
+
+<footer>Open questions for the next draft: Should comments appear in exports (they're hidden by default)? Should the toolbar's button order be customisable? Do we need a dark Paper theme now or later? Which screens from the Notion spec are still missing (settings, folders, onboarding, export)?</footer>
+</div>
+</body>
+</html>
