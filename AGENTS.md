@@ -159,7 +159,14 @@ iosApp/                           Xcode project, Swift entry point hosting the C
 **Dependency rules:** `presentation → domain ← data`. Domain depends only on `core:domain`. Features **never** depend on each other; shared things move to `core:*`. `:composeApp` wires everything; `:androidApp` depends only on `:composeApp`.
 
 ### Current state
-The repo is still the **template**: `:shared` (Compose UI, package `com.example.marky`) + `:androidApp` + `iosApp`. Migrating to the target layout (`:shared` → `:composeApp`, add `:build-logic` and `core`/`feature` modules) is the **first planned unit of work**. Don't restructure ad hoc as a side effect of another task — do it as its own unit, and ask before changing the plan.
+The target layout above exists. Base package / applicationId: **`com.ratjatji.marky`**. A module's package and Android namespace are derived from its path (`:feature:notes:data` → `com.ratjatji.marky.feature.notes.data`). Targets: Android (minSdk 26) + `iosArm64` + `iosSimulatorArm64`. The iOS framework is `ComposeApp` (static).
+- **Convention plugins** (`build-logic/convention`): `convention.kmp.library` (domain/data/markdown), `convention.cmp.library` (core:presentation, core:designsystem), `convention.cmp.feature` (feature presentation; auto-adds core:domain/presentation/designsystem, Koin, lifecycle, navigation), `convention.room` (core:database), `convention.cmp.application` (:composeApp), `convention.android.application.compose` (:androidApp). Every KMP module gets kotlin-test, AssertK, Turbine and coroutines-test in `commonTest`.
+- **Project-wide utilities already in place — reuse them, don't redefine them:**
+  - `:core:domain` `…core.domain.util`: `Error`, `Result<D, E>` (`Success`/`Error`), `EmptyResult`, `map`/`onSuccess`/`onFailure`/`asEmptyResult`, `DataError.Local` (`DISK_FULL`, `NOT_FOUND`, `UNKNOWN`; no `Network`, since there's no backend).
+  - `:core:data` `…core.data.database.safeDbCall { }`: wraps Room calls and maps `SQLiteException` → `DataError.Local`.
+  - `:core:presentation` `…core.presentation.util`: `UiText` (`DynamicString` / `Resource`, `asString()` / `asStringAsync()`), `ObserveAsEvents(flow) { }`.
+  - There is deliberately no generic `DataError.toUiText()`. The designs only have context-specific error copy, so each feature maps its errors to its own strings.
+- Modules without code yet hold a single package-placeholder `.kt` file; delete it when real code lands. `App()` is intentionally empty until the theme and navigation units land.
 
 ### "Where do I put…?"
 | Thing | Location |
@@ -213,8 +220,8 @@ Skills referenced inside those files but **not installed / out of scope**: `kmp-
 ./gradlew :androidApp:assembleDebug
 
 # Unit tests (Android host + iOS simulator)
-./gradlew :shared:testAndroidHostTest :shared:iosSimulatorArm64Test
-#   after the module migration: ./gradlew testAndroidHostTest iosSimulatorArm64Test  (all modules)
+./gradlew testAndroidHostTest iosSimulatorArm64Test        # all modules
+./gradlew :core:domain:testAndroidHostTest :core:domain:iosSimulatorArm64Test   # one module
 
 # iOS: clean simulator build of the app
 xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -sdk iphonesimulator \
