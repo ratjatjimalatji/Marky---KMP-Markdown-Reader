@@ -166,7 +166,11 @@ The target layout above exists. Base package / applicationId: **`com.ratjatji.ma
   - `:core:data` `…core.data.database.safeDbCall { }`: wraps Room calls and maps `SQLiteException` → `DataError.Local`.
   - `:core:presentation` `…core.presentation.util`: `UiText` (`DynamicString` / `Resource`, `asString()` / `asStringAsync()`), `ObserveAsEvents(flow) { }`.
   - There is deliberately no generic `DataError.toUiText()`. The designs only have context-specific error copy, so each feature maps its errors to its own strings.
-- Modules without code yet hold a single package-placeholder `.kt` file; delete it when real code lands. `App()` is intentionally empty until the theme and navigation units land.
+  - `:core:designsystem` `…core.designsystem`:
+    - `theme.MarkyTheme(darkTheme, platform) { }` feeds `MaterialTheme` from the tokens. Use `MarkyTheme.extendedColors` / `.extendedTypography` for tokens with no M3 role, `MarkySpacing` / `MarkyRadii` / `MarkyElevation` / `MarkyIconSize` for dimensions, and `MarkyTheme.platform` (`MarkyPlatform.Ios` / `Android`) to choose a design variant.
+    - `icons.MarkyIcons.*` holds the 41 design icons as `ImageVector`s, generated from `designs/marky/app.js`.
+    - `components.*` holds every named design-system component, except `MarkdownSource` / `MarkdownPreview`, which arrive with `:core:markdown`. Out-of-scope variants (Split, Strike, offline state, swipe actions, `OfflineBanner`, the Android search avatar) were deliberately left out.
+- Modules without code yet hold a single package-placeholder `.kt` file; delete it when real code lands. `App()` applies `MarkyTheme` and renders nothing else until the navigation unit lands.
 
 ### "Where do I put…?"
 | Thing | Location |

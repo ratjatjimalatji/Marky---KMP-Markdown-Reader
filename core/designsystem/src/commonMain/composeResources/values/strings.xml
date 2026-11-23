@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copy used inside design-system components. Every string is taken verbatim from
+     designs/marky/app.js. Screen-specific copy lives in each feature module. -->
+<resources>
+    <!-- Common actions -->
+    <string name="ds_cancel">Cancel</string>
+    <string name="ds_add">Add</string>
+    <string name="ds_retry">Retry</string>
+    <string name="ds_new_note">New note</string>
+
+    <!-- Notes list -->
+    <string name="ds_notes_title">Notes</string>
+    <string name="ds_search_placeholder_ios">Search</string>
+    <string name="ds_search_placeholder_android">Search notes</string>
+    <string name="ds_cd_search_notes">Search notes</string>
+    <string name="ds_cd_clear_search">Clear search</string>
+    <string name="ds_cd_close_search">Close search</string>
+    <string name="ds_no_additional_text">No additional text</string>
+    <string name="ds_words">%1$s words</string>
+    <string name="ds_meta_separator">·</string>
+    <string name="ds_cd_loading_notes">Loading notes</string>
+
+    <!-- Editor top bar -->
+    <string name="ds_cd_back_to_notes">Back to notes</string>
+    <string name="ds_cd_undo">Undo</string>
+    <string name="ds_cd_redo">Redo</string>
+    <string name="ds_cd_export">Export</string>
+    <string name="ds_cd_more">More</string>
+
+    <!-- Mode switch -->
+    <string name="ds_mode_edit">Edit</string>
+    <string name="ds_mode_preview">Preview</string>
+
+    <!-- Format toolbar -->
+    <string name="ds_cd_formatting">Formatting</string>
+    <string name="ds_cd_heading_level">Heading level</string>
+    <string name="ds_format_bold">Bold</string>
+    <string name="ds_format_italic">Italic</string>
+    <string name="ds_format_comment">Comment</string>
+    <string name="ds_format_link">Link</string>
+    <string name="ds_format_inline_code">Inline code</string>
+    <string name="ds_format_bulleted_list">Bulleted list</string>
+    <string name="ds_format_checklist">Checklist</string>
+    <string name="ds_format_numbered_list">Numbered list</string>
+    <string name="ds_format_quote">Quote</string>
+    <string name="ds_format_all">All formats</string>
+    <string name="ds_format_bold_glyph">B</string>
+    <string name="ds_format_italic_glyph">I</string>
+    <string name="ds_format_heading_glyph">H</string>
+    <string name="ds_format_paragraph_glyph">¶</string>
+
+    <!-- Heading picker -->
+    <string name="ds_heading_1">Heading 1</string>
+    <string name="ds_heading_2">Heading 2</string>
+    <string name="ds_heading_3">Heading 3</string>
+    <string name="ds_paragraph">Paragraph</string>
+    <string name="ds_heading_1_mark">#</string>
+    <string name="ds_heading_2_mark">##</string>
+    <string name="ds_heading_3_mark">###</string>
+
+    <!-- Comments -->
+    <string name="ds_comment_on_selection">Comment on selection</string>
+    <string name="ds_comment_at_cursor">Comment at cursor</string>
+    <string name="ds_comment_placeholder">Write a comment…</string>
+    <string name="ds_comment_included_in_export">Included when you export</string>
+    <string name="ds_comment_quote">“%1$s”</string>
+    <string name="ds_cd_comment_number">Comment %1$d</string>
+
+    <!-- Task checkbox -->
+    <string name="ds_cd_toggle_task">Toggle task</string>
+
+    <!-- Editor status line -->
+    <plurals name="ds_comments_count">
+        <item quantity="one">%1$d comment</item>
+        <item quantity="other">%1$d comments</item>
+    </plurals>
+    <string name="ds_save_saved">Saved</string>
+    <string name="ds_save_saving">Saving…</string>
+    <string name="ds_save_failed">Not saved ·</string>
+</resources>
