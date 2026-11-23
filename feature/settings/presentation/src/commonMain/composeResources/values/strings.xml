@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings screen copy, from designs/marky/app.js settingsView(). -->
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_section_editor">Editor</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_system_description">Match your device setting</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_light_description">Always use the light theme</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_dark_description">Always use the dark theme</string>
+    <string name="settings_text_size">Text size</string>
+    <string name="settings_text_size_description">Used when writing and in Preview</string>
+    <string name="settings_text_size_small">Small</string>
+    <string name="settings_text_size_default">Default</string>
+    <string name="settings_text_size_large">Large</string>
+    <string name="settings_text_size_preview">Preview</string>
+    <!-- %1$s is settings_text_size_sample_emphasis, shown in bold. -->
+    <string name="settings_text_size_sample">The river changed course %1$s that summer, and nobody could say why.</string>
+    <string name="settings_text_size_sample_emphasis">twice</string>
+</resources>

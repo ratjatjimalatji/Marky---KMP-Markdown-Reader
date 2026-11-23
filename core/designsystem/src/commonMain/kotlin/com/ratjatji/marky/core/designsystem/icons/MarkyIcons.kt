@@ -341,6 +341,32 @@ object MarkyIcons {
         }
     }
 
+    /** `import` */
+    val Import: ImageVector by lazy {
+        markyIcon("Import") {
+            line("M12 4v10M8 10l4 4 4-4")
+            line("M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3")
+        }
+    }
+
+    /** `settings` */
+    val Settings: ImageVector by lazy {
+        markyIcon("Settings") {
+            line("M4 7h9M17 7h3M4 17h3M11 17h9")
+            line("M13 7a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z")
+            line("M7 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z")
+        }
+    }
+
+    /** `contrast` */
+    val Contrast: ImageVector by lazy {
+        markyIcon("Contrast") {
+            line("M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z")
+            solid("M12 3a9 9 0 0 1 0 18z", stroked = true)
+        }
+    }
+
+
 }
 
 private const val STROKE = 1.8f

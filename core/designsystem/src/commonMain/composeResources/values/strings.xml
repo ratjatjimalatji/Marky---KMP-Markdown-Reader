@@ -77,4 +77,24 @@
     <string name="ds_save_saved">Saved</string>
     <string name="ds_save_saving">Saving…</string>
     <string name="ds_save_failed">Not saved ·</string>
+    <!-- Notes list header actions -->
+    <string name="ds_cd_import">Import a .md file</string>
+    <string name="ds_cd_settings">Settings</string>
+
+    <!-- Note title -->
+    <string name="ds_untitled">Untitled</string>
+    <string name="ds_cd_note_title">Note title</string>
+
+    <!-- Format sheet -->
+    <string name="ds_format_sheet_title">Format</string>
+    <string name="ds_format_group_text">Text</string>
+    <string name="ds_format_group_blocks">Blocks</string>
+    <string name="ds_done">Done</string>
+    <string name="ds_h1_glyph">H1</string>
+    <string name="ds_h2_glyph">H2</string>
+    <string name="ds_h3_glyph">H3</string>
+    <string name="ds_cell_code">Code</string>
+    <string name="ds_cell_bullets">Bullets</string>
+    <string name="ds_cell_numbered">Numbered</string>
+    <string name="ds_cell_code_block">Code block</string>
 </resources>

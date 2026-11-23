@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notes list copy. Import errors are shown in a MarkySnackbar (SnackKind.Error, no action);
+     a successful import shows no snackbar. Copy from designs/marky/app.js (IMPORT_ERR). -->
+<resources>
+    <string name="notes_import_error_not_markdown">Only .md files can be imported.</string>
+    <string name="notes_import_error_unreadable">Couldn’t import “%1$s”. The file couldn’t be read.</string>
+</resources>

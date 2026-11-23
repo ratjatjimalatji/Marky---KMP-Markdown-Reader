@@ -54,6 +54,8 @@ import org.jetbrains.compose.resources.stringResource
  * avatar from the designs is omitted: Marky has no accounts.
  *
  * @param placeholder defaults to the platform copy ("Search" on iOS, "Search notes" on Android).
+ * @param trailingActions icon buttons shown inside the field while it is idle (Android notes list:
+ *   Import and Settings). They stay usable when [enabled] is false; only the search part dims.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -66,6 +68,7 @@ fun MarkySearchField(
     enabled: Boolean = true,
     placeholder: String? = null,
     onSearch: (String) -> Unit = {},
+    trailingActions: (@Composable () -> Unit)? = null,
 ) {
     val ios = MarkyTheme.platform == MarkyPlatform.Ios
     val scheme = MaterialTheme.colorScheme
@@ -77,9 +80,11 @@ fun MarkySearchField(
         color = scheme.onSurface,
     )
     val iconSize = if (ios) MarkyIconSize.sm else MarkyIconSize.md
+    // With trailing actions, only the search part dims when disabled (`.mk-search-hit:disabled`).
+    val dim = if (!enabled && trailingActions != null) DisabledAlpha else 1f
 
     Row(
-        modifier = modifier.fillMaxWidth().alpha(if (enabled) 1f else 0.5f),
+        modifier = modifier.fillMaxWidth().alpha(if (enabled || trailingActions != null) 1f else DisabledAlpha),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(MarkySpacing.sm),
     ) {
@@ -97,7 +102,9 @@ fun MarkySearchField(
                     expanded = active,
                     onExpandedChange = onActiveChange,
                     enabled = enabled,
-                    placeholder = { Text(hint, style = textStyle, color = scheme.onSurfaceVariant, maxLines = 1) },
+                    placeholder = {
+                        Text(hint, Modifier.alpha(dim), style = textStyle, color = scheme.onSurfaceVariant, maxLines = 1)
+                    },
                     leadingIcon = {
                         if (active && !ios) {
                             IconButton(onClick = { onActiveChange(false) }) {
@@ -108,7 +115,7 @@ fun MarkySearchField(
                                 )
                             }
                         } else {
-                            Icon(MarkyIcons.Search, contentDescription = null, modifier = Modifier.size(iconSize))
+                            Icon(MarkyIcons.Search, contentDescription = null, modifier = Modifier.size(iconSize).alpha(dim))
                         }
                     },
                     trailingIcon = if (active && query.isNotEmpty()) {
@@ -124,6 +131,8 @@ fun MarkySearchField(
                                 )
                             }
                         }
+                    } else if (!active && trailingActions != null) {
+                        trailingActions
                     } else {
                         null
                     },
@@ -141,6 +150,9 @@ fun MarkySearchField(
                         focusedContainerColor = Color.Transparent,
                         unfocusedContainerColor = Color.Transparent,
                         disabledContainerColor = Color.Transparent,
+                        focusedTrailingIconColor = scheme.onSurfaceVariant,
+                        unfocusedTrailingIconColor = scheme.onSurfaceVariant,
+                        disabledTrailingIconColor = scheme.onSurfaceVariant,
                     ),
                 )
             }
@@ -154,6 +166,8 @@ fun MarkySearchField(
         }
     }
 }
+
+private const val DisabledAlpha = 0.5f
 
 @Preview(name = "Idle")
 @Composable

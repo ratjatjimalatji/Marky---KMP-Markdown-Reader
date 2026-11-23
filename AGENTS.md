@@ -22,7 +22,7 @@ Marky is a **local-first notes app**: people write notes in Markdown, read them 
 2. **Writing in Markdown** — raw Markdown editor (headings, bold, italic, lists, checklists, quotes, code blocks, web links); **formatting toolbar** above the keyboard in edit mode that inserts that syntax and wraps the selection where applicable; **Edit ⇄ Preview** switch; **interactive preview** (tick checklist items, links open in the browser).
 3. **Search** — full-text over titles and text; **title matches rank above text matches**; results show a snippet with matches highlighted.
 4. **Import / export** — import **one** `.md` file from the notes list as a new note (title = file name without `.md`, content = file text; user stays on the list; note appears at the top of unpinned notes; failures shown in a snackbar; duplicate titles allowed — every note has its own ID, import never overwrites). Export **one** note from the note screen as a `.md` file named after its title.
-5. **General** — sample notes on first launch that demonstrate Markdown; light/dark theme following the system; helpful empty states (no notes, no search results).
+5. **General** — sample notes on first launch that demonstrate Markdown; light/dark theme following the system (the default; Settings can override it, see agreed extensions); helpful empty states (no notes, no search results).
 
 **Screens:** Notes list (home) · Note (editable-in-place title, edit/preview, actions: pin/unpin, export `.md`, delete) · Search (field focused on open, results with highlighted snippets, "start typing" and "no results" empty states) · Delete confirmation dialog.
 
@@ -30,7 +30,11 @@ Marky is a **local-first notes app**: people write notes in Markdown, read them 
 
 **Agreed extensions (approved by the user, beyond the spec)**
 - **Comments** — stored inline as `<!-- comment -->` in the Markdown, shown highlighted in edit mode and as numbered notes in preview, and **included in `.md` exports**.
-- **Settings screen** — in scope, but **not designed yet**. Ask for the design and its contents before building it.
+- **Settings screen** — designed in `designs/marky/` (Prototype › Settings, Screens › Settings). It contains exactly:
+  - **Appearance:** System / Light / Dark. The default is System, which follows the device. Light and Dark override it (a deliberate change to the spec's "follows the system").
+  - **Editor › Text size:** Small / Default / Large (14 / 16 / 18sp, `MarkyEditorTextSize`), applied to the editor source and the preview body.
+  - Anything else in Settings needs approval first.
+- **Note titles are separate from the body.** The title is edited in place (`NoteTitleField`), import sets it from the file name, export names the file after it, and search ranks title matches first. Note bodies don't repeat the title as a heading.
 
 ---
 
@@ -106,7 +110,8 @@ Type: map the token type scale onto `Typography` (`displayLarge`, `headlineMediu
 | `MarkdownPreview`, `CommentNote`, `EditorStatusLine` | *fallback* `Text`/`AnnotatedString` layouts using M3 `Checkbox`, `Surface`, `Icon` inside |
 
 **Known spec ↔ design gaps — flag these; do not build them without a design/decision**
-- Spec needs, designs lack: **import button** (icon-only) + **import-error snackbar** on the list; **editable in-place title** on the Note screen; a **dedicated Search screen** (designs show search as an overlay of the list — confirm mapping); **sample notes** content; **Settings** screen.
+- Spec needs, designs lack: a **dedicated Search screen** (designs show search as an overlay of the list; confirm the mapping).
+- Now designed (previously gaps): import button and import-error snackbar, editable title, the Format sheet grid, sample notes and Settings. See the Import, Editor, Overlays and Settings groups in Screens.
 - Designs show, spec excludes or omits — **do not build without explicit approval**: **Split** mode; **PDF / HTML** export (export is `.md` only); **Undo after delete**; **strikethrough**; ⋯-sheet items **Table / Divider / Image**; **Comments** filter chip; offline banner/"saved on device" sync wording (the app is always local).
 
 ---
@@ -168,8 +173,12 @@ The target layout above exists. Base package / applicationId: **`com.ratjatji.ma
   - There is deliberately no generic `DataError.toUiText()`. The designs only have context-specific error copy, so each feature maps its errors to its own strings.
   - `:core:designsystem` `…core.designsystem`:
     - `theme.MarkyTheme(darkTheme, platform) { }` feeds `MaterialTheme` from the tokens. Use `MarkyTheme.extendedColors` / `.extendedTypography` for tokens with no M3 role, `MarkySpacing` / `MarkyRadii` / `MarkyElevation` / `MarkyIconSize` for dimensions, and `MarkyTheme.platform` (`MarkyPlatform.Ios` / `Android`) to choose a design variant.
-    - `icons.MarkyIcons.*` holds the 41 design icons as `ImageVector`s, generated from `designs/marky/app.js`.
+    - `icons.MarkyIcons.*` holds the 44 design icons as `ImageVector`s, generated from `designs/marky/app.js`.
     - `components.*` holds every named design-system component, except `MarkdownSource` / `MarkdownPreview`, which arrive with `:core:markdown`. Out-of-scope variants (Split, Strike, offline state, swipe actions, `OfflineBanner`, the Android search avatar) were deliberately left out.
+    - The same package also has the generic `MarkySegmentedControl` (used by `ModeSegmentedControl` and Settings), `NoteTitleField`, `FormatCell` / `FormatSheet`, `DetailTopBar`, and `LibraryTopBar` with Import and Settings actions.
+  - `:feature:notes:data` `…data.sample.SampleNotes`: the first-launch sample notes, mirroring `sampleNotes()` in app.js. Seeding them (behind a DataStore first-launch flag) is not built yet.
+  - `:feature:notes:presentation` strings: import-error snackbar copy (`notes_import_error_*`).
+  - `:feature:settings`: `ThemePreference` and `EditorTextSize` (domain), and a stateless `SettingsScreen` with `SettingsState` / `SettingsAction` (presentation). `SettingsViewModel` / `SettingsRoot`, DataStore persistence and navigation are not built yet.
 - Modules without code yet hold a single package-placeholder `.kt` file; delete it when real code lands. `App()` applies `MarkyTheme` and renders nothing else until the navigation unit lands.
 
 ### "Where do I put…?"
