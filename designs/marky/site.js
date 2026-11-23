@@ -2,7 +2,7 @@
 (function () {
 'use strict';
 const T = window.MARKY_TOKENS;
-const { Marky, PRESETS, ICONS, icon, esc, ccount, words } = window.MarkyApp;
+const { Marky, PRESETS, ICONS, icon, esc, ccount, words, sampleNotes, SIZES, IMPORT_ERR } = window.MarkyApp;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const store = {
@@ -19,7 +19,8 @@ if (!['proto', 'screens', 'ds'].includes(tab)) tab = 'proto';
 let galleryBuilt = false, dsBuilt = false, activePreset = null;
 
 /* ------------------------------------------------------------------ prototype */
-const proto = new Marky($('#protoPhone'), { platform, onChange: syncPanel });
+const proto = new Marky($('#protoPhone'), { platform, onChange: syncPanel,
+  onTheme: t => setTheme(t === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t) });
 let backupNotes = null;
 
 function buildPanel() {
@@ -46,6 +47,9 @@ function buildPanel() {
       <li>Open <b>⋯ → Export</b>. Comments are included by default. Set Save &amp; export to “Fail” to see the error.</li>
       <li>Create a new note and go back without typing: the empty note is discarded.</li>
       <li>Search for “river”, then for something that doesn’t exist.</li>
+      <li>Tap the <b>import</b> icon on the notes list and pick a <code>.md</code> file. It becomes a note at the top of the unpinned notes; any other file type shows an error.</li>
+      <li>Tap a note’s <b>title</b> to rename it. Return moves you into the text.</li>
+      <li>Open <b>Settings</b> from the notes list: pick a theme, and change the text size, then open a note.</li>
     </ul></div>`;
   $$('#panel [data-ctl] button').forEach(b => b.addEventListener('click', () => setCtl(b.parentElement.dataset.ctl, b.dataset.v)));
   $$('#panel [data-preset]').forEach(b => b.addEventListener('click', () => { activePreset = b.dataset.preset; proto.load(b.dataset.preset); }));
@@ -164,10 +168,10 @@ function buildDS() {
 
   /* nav */
   const NAV = [
-    ['Foundations', [['overview', 'Overview'], ['colors', 'Color'], ['type', 'Typography'], ['spacing', 'Spacing'], ['shape', 'Shape'], ['elevation', 'Elevation'], ['icons', 'Icons']]],
+    ['Foundations', [['overview', 'Overview'], ['colors', 'Color'], ['type', 'Typography'], ['spacing', 'Spacing'], ['shape', 'Shape'], ['elevation', 'Elevation'], ['icons', 'Icons'], ['sample', 'Sample notes']]],
     ['Actions', [['c-button', 'MarkyButton'], ['c-iconbutton', 'MarkyIconButton'], ['c-fab', 'NewNoteButton'], ['c-chip', 'FilterChip']]],
-    ['Inputs & selection', [['c-search', 'MarkySearchField'], ['c-field', 'MarkyTextField'], ['c-switch', 'MarkySwitch'], ['c-radio', 'RadioOption'], ['c-check', 'TaskCheckbox'], ['c-seg', 'ModeSegmentedControl']]],
-    ['Editor', [['c-fb', 'FormatButton'], ['c-toolbar', 'FormatToolbar'], ['c-heading', 'HeadingPicker'], ['c-composer', 'CommentComposer'], ['c-source', 'MarkdownSource'], ['c-preview', 'MarkdownPreview'], ['c-note', 'CommentNote'], ['c-status', 'EditorStatusLine']]],
+    ['Inputs & selection', [['c-search', 'MarkySearchField'], ['c-field', 'MarkyTextField'], ['c-switch', 'MarkySwitch'], ['c-radio', 'RadioOption'], ['c-check', 'TaskCheckbox'], ['c-seg', 'ModeSegmentedControl'], ['c-segc', 'MarkySegmentedControl']]],
+    ['Editor', [['c-title', 'NoteTitleField'], ['c-fb', 'FormatButton'], ['c-toolbar', 'FormatToolbar'], ['c-cell', 'FormatCell'], ['c-heading', 'HeadingPicker'], ['c-composer', 'CommentComposer'], ['c-source', 'MarkdownSource'], ['c-preview', 'MarkdownPreview'], ['c-note', 'CommentNote'], ['c-status', 'EditorStatusLine']]],
     ['Lists & navigation', [['c-topbar', 'MarkyTopBar'], ['c-row', 'NoteListItem'], ['c-section', 'SectionHeader']]],
     ['Feedback & overlays', [['c-sheet', 'MarkyBottomSheet'], ['c-menu', 'MarkyMenu'], ['c-dialog', 'ConfirmDialog'], ['c-snack', 'MarkySnackbar'], ['c-banner', 'OfflineBanner'], ['c-empty', 'EmptyState']]],
   ];
@@ -225,6 +229,10 @@ function buildDS() {
        <div><div class="box" style="color:var(--disabled-fg)">${icon('edit')}</div>Disabled · 38%</div>
        <div><div class="box" style="background:var(--accent-container);color:var(--on-accent-container)">${icon('edit')}</div>On container</div>
        <div><div class="box" style="color:var(--danger)">${icon('trash')}</div>Destructive</div></div>`);
+
+  /* sample notes */
+  h += sec('sample', 'Sample notes', 'Added once, on first launch, so a new user sees Markdown in action. They use only in-scope syntax: headings, bold, italic, inline code, quotes, bullet, numbered and task lists, code blocks, links and comments. “Welcome to Marky” is pinned. The user can edit or delete them like any note.',
+    sampleNotes().map(n => `<h3>${esc(n.title)}${n.pinned ? ' · pinned' : ''}</h3>${codeBlock(n.body, false)}`).join(''));
 
   /* ---------------- components ---------------- */
   h += `<div class="ds-part">Components</div>`;
@@ -358,7 +366,33 @@ fun ModeSegmentedControl(
     states([['Edit selected', segH('edit')], ['Split selected', segH('split')], ['Preview selected', segH('preview')], ['Split & Preview disabled (empty note)', segH('edit', true)]]),
     ['iOS: <code>UISegmentedControl</code> look on <code>surface-2</code>. Android: Material 3 segmented button with a checkmark.']);
 
+  const segG = (sel) => `<div class="mk-seg" style="width:300px;margin:0">${[['small', 'Small'], ['default', 'Default'], ['large', 'Large']].map(([k, l]) => `<button class="${sel === k ? 'on' : ''}">${P === 'android' && sel === k ? icon('checkmark', 'xs') : ''}${l}</button>`).join('')}</div>`;
+  h += comp('c-segc', 'MarkySegmentedControl', 'The generic single-choice segmented control behind <code>ModeSegmentedControl</code>. Used for Settings › Text size. Same iOS and Android looks as the mode switch.',
+`@Composable
+fun MarkySegmentedControl(
+    options: List<String>,
+    selectedIndex: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    isEnabled: (Int) -> Boolean = { true },
+)`,
+    states([['Text size: Default', segG('default')], ['Text size: Large', segG('large')]]));
+
   /* editor parts */
+  const tt = (txt, cls = '', st = '') => `<div class="ds-stage w340 pad" style="background:var(--paper)"><div class="mk-title ${cls}" style="height:auto;${st}">${txt}</div></div>`;
+  h += comp('c-title', 'NoteTitleField', 'The note’s title, edited in place between the top bar and the Edit/Preview switch, in both modes. No border or underline: it reads like the page heading. Empty titles show <b>Untitled</b>. Return moves the cursor into the text. While the title has focus the keyboard shows without the format toolbar, since Markdown doesn’t apply to titles.',
+`@Composable
+fun NoteTitleField(
+    title: String,
+    onTitleChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    onNext: () -> Unit = {},   // Return / Next: focus the body
+) // BasicTextField, headlineMedium, placeholder "Untitled", ImeAction.Next, max 200 chars`,
+    states([['Filled', tt('Book outline'), 'flush'], ['Focused (caret)', tt('Book outline<span class="mk-caret"></span>'), 'flush'], ['Empty: Untitled placeholder', tt('Untitled', '', 'color:var(--ink-muted)'), 'flush'],
+      ['Long title wraps', tt('Meeting notes: beta launch sync with design and engineering'), 'flush']]),
+    ['Imported notes start with the file name (without <code>.md</code>) as their title. Export names the file after the title.', 'Titles are searched, and title matches rank above text matches.']);
+
+
   const fbs = [['Default', '<button class="mk-fb">B</button>'], ['Active (cursor in bold)', '<button class="mk-fb on">B</button>'], ['Pressed', '<button class="mk-fb is-pressed">B</button>'], ['Focused', '<button class="mk-fb is-focused">B</button>'], ['Disabled (in code block)', '<button class="mk-fb" disabled>B</button>'],
     ['Heading: paragraph', '<button class="mk-fb hd">H<sub>¶</sub></button>'], ['Heading: H2 active', '<button class="mk-fb hd on">H<sub>2</sub></button>'], ['Icon button', `<button class="mk-fb">${icon('comment')}</button>`], ['Icon active', `<button class="mk-fb on">${icon('list')}</button>`], ['Icon disabled', `<button class="mk-fb" disabled>${icon('link')}</button>`]];
   h += comp('c-fb', 'FormatButton', 'One button in the format toolbar. It acts as a toggle: <b>Active</b> means the cursor or selection is already inside that format, and tapping again removes it.',
@@ -384,6 +418,29 @@ fun FormatToolbar(
 )`,
     states([['Cursor inside **bold**', tbN.toolbar(), 'w340 pad'], ['Cursor in a code block: text tools disabled', tbC.toolbar(), 'w340 pad']]),
     ['Order: Heading · Bold · Italic · Strike | Comment · Link · Code | Bullets · Checklist · Numbered · Quote | ⋯', 'Keyboard shortcuts with a hardware keyboard: <code>⌘/Ctrl+B</code>, <code>⌘/Ctrl+I</code>, <code>⌘/Ctrl+Z</code>.']);
+
+  const cellD = (g, l, cls = '', dis = false) => `<div class="mk-grid" style="width:76px;grid-template-columns:1fr"><button class="mk-cell ${cls}" ${dis ? 'disabled' : ''}><span class="g">${g}</span>${l}</button></div>`;
+  h += comp('c-cell', 'FormatCell', 'One cell in the Format sheet (⋯ in the toolbar): a glyph or icon over a label, in a four-column grid grouped as <b>Text</b> and <b>Blocks</b>. Active cells use <code>accent-container</code>; inside a code block every cell except Code and Code block is disabled (Code block shows as active, and tapping it removes the block).',
+`@Composable
+fun FormatCell(
+    label: String,
+    active: Boolean,
+    enabled: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    glyph: @Composable () -> Unit,
+)
+
+@Composable
+fun FormatSheet(
+    state: FormatState,
+    onFormat: (MarkdownFormat) -> Unit,  // includes CodeBlock
+    onHeading: (level: Int) -> Unit,     // 1–3; tapping the active level returns to paragraph
+    onDismiss: () -> Unit,
+)`,
+    states([['Default', cellD('B', 'Bold')], ['Active', cellD('<span class="serif">H2</span>', 'Heading 2', 'on')], ['Pressed', cellD(icon('quote', 'sm'), 'Quote', 'is-pressed')],
+      ['Disabled (in code block)', cellD(icon('link', 'sm'), 'Link', '', true)], ['Grid', at('ov-format').formatSheet().replace('class="mk-sheet"', 'class="mk-sheet" style="position:static;animation:none;box-shadow:none"'), 'w340']]),
+    ['Text: H1 · H2 · H3 · Bold / Italic · Code · Link · Comment. Blocks: Bullets · Numbered · Checklist · Quote / Code block.', 'Out of scope and not in the sheet: strikethrough, tables, dividers, images.']);
 
   h += comp('c-heading', 'HeadingPicker', 'A popover anchored to the H button. Each option is shown in its real size, with its markdown mark and a check on the current level.',
 `@Composable
@@ -439,10 +496,22 @@ fun EditorStatusLine(words: Int, comments: Int, saveState: SaveState, onRetry: (
       `<div class="mk-status"><span>1,204 words</span><span class="cmc">${icon('comment', 'xs')}2 comments</span>${R.saveInd(st)}</div>`, 'w340'])));
 
   /* lists & nav */
-  const topLib = P === 'ios' ? `<div class="mk-large" style="padding-top:12px">Notes</div>` : `<div style="padding:4px 0">${new Marky(null, { platform: P, static: true }).library().match(/<button class="mk-search"[\s\S]*?<\/button>/)[0]}</div>`;
-  h += comp('c-topbar', 'MarkyTopBar', 'Top bars. The notes list uses an iOS large title or an Android search bar. The editor bar has back, undo, redo, export and more.',
+  const libHtml = new Marky(null, { platform: P, static: true }).library();
+  const topLib = P === 'ios' ? `<div style="padding-top:8px">${libHtml.match(/<div class="mk-large-row">[\s\S]*?<\/span><\/div>/)[0]}</div>`
+    : `<div style="padding:4px 0">${libHtml.match(/<div class="mk-search mk-search-bar">[\s\S]*?<\/button><\/div>/)[0]}</div>`;
+  const setM = at('set-default'); const topSet = setM.settingsView().match(/<div class="mk-etop mk-dtop">[\s\S]*?<\/h2><\/div>/)[0];
+  h += comp('c-topbar', 'MarkyTopBar', 'Top bars. The notes list uses an iOS large title or an Android search bar, each with Import (.md) and Settings icon buttons. The editor bar has back, undo, redo, export and more. Settings uses a plain back + title bar.',
 `@Composable
-fun LibraryTopBar(onSearchClick: () -> Unit)
+fun LibraryTopBar(
+    onSearchClick: () -> Unit,
+    onImportClick: () -> Unit,     // opens the platform picker for one .md file
+    onSettingsClick: () -> Unit,
+    searchEnabled: Boolean = true,
+    importEnabled: Boolean = true, // false while loading or on a load error
+)
+
+@Composable
+fun DetailTopBar(title: String, onBack: () -> Unit)   // Settings
 
 @Composable
 fun EditorTopBar(
@@ -454,7 +523,7 @@ fun EditorTopBar(
     onExport: () -> Unit,
     onMore: () -> Unit,
 )`,
-    states([['Library', topLib, 'w340'], ['Editor: undo available', at('ed-typing').etop(), 'w340'], ['Editor: nothing to undo or redo', at('ed-idle').etop(), 'w340']]));
+    states([['Library: import + settings', topLib, 'w340'], ['Settings (DetailTopBar)', topSet, 'w340'], ['Editor: undo available', at('ed-typing').etop(), 'w340'], ['Editor: nothing to undo or redo', at('ed-idle').etop(), 'w340']]));
 
   const rowN = R.s.notes;
   h += comp('c-row', 'NoteListItem', 'One note in the list: serif title, one-line snippet, date, word count and comment count. Swipe left for Pin and Delete.',
@@ -509,7 +578,9 @@ fun ConfirmDialog(
   h += comp('c-snack', 'MarkySnackbar', 'Short, temporary feedback that dismisses itself after about 3.5 seconds, or 6.5 seconds if it has an action.',
 `@Composable
 fun MarkySnackbar(message: String, kind: SnackKind = SnackKind.Info, actionLabel: String? = null, onAction: () -> Unit = {})`,
-    states([['Info', sn({ text: 'Empty note discarded' })], ['Success', sn({ text: 'Exported “book-outline.md” · 2 comments included', kind: 'ok' })], ['With action', sn({ text: 'Note deleted', label: 'Undo' })], ['Error with retry', sn({ text: 'Export failed. Try again.', label: 'Retry', kind: 'err' })]]));
+    states([['Info', sn({ text: 'Empty note discarded' })], ['Success', sn({ text: 'Exported “book-outline.md” · 2 comments included', kind: 'ok' })], ['With action', sn({ text: 'Note deleted', label: 'Undo' })], ['Error with retry', sn({ text: 'Export failed. Try again.', label: 'Retry', kind: 'err' })],
+      ['Import failed: unreadable', sn(IMPORT_ERR.read('trip-ideas.md'))], ['Import failed: not a .md file', sn(IMPORT_ERR.type())]]),
+    ['Import errors have no action: the user picks another file with the import button. A successful import shows no snackbar; the note appears at the top of the unpinned notes.']);
 
   h += comp('c-banner', 'OfflineBanner', 'Shown at the top of the notes list while the device is offline. Editing keeps working, and the status line shows “Saved on device”.',
 `@Composable

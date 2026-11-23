@@ -51,6 +51,7 @@ import com.ratjatji.marky.core.designsystem.generated.resources.ds_format_all
 import com.ratjatji.marky.core.designsystem.generated.resources.ds_format_bold
 import com.ratjatji.marky.core.designsystem.generated.resources.ds_format_bold_glyph
 import com.ratjatji.marky.core.designsystem.generated.resources.ds_format_bulleted_list
+import com.ratjatji.marky.core.designsystem.generated.resources.ds_cell_code_block
 import com.ratjatji.marky.core.designsystem.generated.resources.ds_format_checklist
 import com.ratjatji.marky.core.designsystem.generated.resources.ds_format_comment
 import com.ratjatji.marky.core.designsystem.generated.resources.ds_format_heading_glyph
@@ -83,6 +84,9 @@ enum class MarkdownFormat(internal val label: StringResource) {
     Checklist(Res.string.ds_format_checklist),
     Numbered(Res.string.ds_format_numbered_list),
     Quote(Res.string.ds_format_quote),
+
+    /** Format sheet only; not on the toolbar. */
+    CodeBlock(Res.string.ds_cell_code_block),
     ;
 
     internal val icon: ImageVector?
@@ -95,10 +99,11 @@ enum class MarkdownFormat(internal val label: StringResource) {
             Checklist -> MarkyIcons.Task
             Numbered -> MarkyIcons.Olist
             Quote -> MarkyIcons.Quote
+            CodeBlock -> MarkyIcons.CodeBlock
         }
 
-    /** Inline code is the one tool that stays enabled inside a code block. */
-    internal val enabledInCodeBlock: Boolean get() = this == Code
+    /** Inline code and code block stay enabled inside a code block (the latter to remove it). */
+    internal val enabledInCodeBlock: Boolean get() = this == Code || this == CodeBlock
 }
 
 /**

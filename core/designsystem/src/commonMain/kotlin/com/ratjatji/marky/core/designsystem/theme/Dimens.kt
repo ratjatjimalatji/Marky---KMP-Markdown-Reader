@@ -3,6 +3,7 @@ package com.ratjatji.marky.core.designsystem.theme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 /** 4-point spacing scale (`tokens.js` SPACE). Gutters: 16dp for lists, 20–24dp for reading surfaces. */
 object MarkySpacing {
@@ -75,4 +76,15 @@ object MarkyIconSize {
     val sm = 18.dp
     val md = 22.dp
     val lg = 24.dp
+}
+
+/**
+ * Editor and preview body sizes for Settings › Text size (`SIZES` in app.js). The line height
+ * keeps the `bodyLarge` ratio (26 / 16 = 1.625).
+ */
+object MarkyEditorTextSize {
+    val small = 14.sp
+    val default = 16.sp
+    val large = 18.sp
+    const val LINE_HEIGHT_RATIO = 1.625f
 }

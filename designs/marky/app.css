@@ -78,6 +78,15 @@
 .mk-search .clr { color: var(--ink-muted); display: flex; }
 .mk-search .clr[hidden] { display: none; }
 .mk-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-container); color: var(--on-accent-container); display: flex; align-items: center; justify-content: center; flex: none; }
+/* notes-list header actions: Import (.md) and Settings */
+.mk-large-row { display: flex; align-items: center; justify-content: space-between; padding-right: 10px; }
+.mk-large-row .mk-large { padding-right: 0; }
+.mk-hacts { display: flex; gap: 2px; }
+.android .mk-search.mk-search-bar { padding: 0 4px 0 16px; gap: 0; }
+.mk-search-hit { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; height: 100%; color: inherit; text-align: left; }
+.mk-search-hit:disabled { opacity: .5; cursor: default; }
+.mk-search-bar .mk-ib { color: var(--ink-muted); }
+.mk-search-bar .mk-ib:disabled, .mk-hacts .mk-ib:disabled { color: var(--disabled-fg); }
 .mk-searchbar { display: flex; align-items: center; gap: 8px; padding: 6px 16px 10px; flex: none; }
 .mk-searchbar .mk-search { margin: 0; flex: 1; width: auto; }
 .android .mk-searchbar { padding: 8px 12px 8px; }
@@ -147,9 +156,17 @@
 .android .mk-seg button.on { background: var(--accent-container); color: var(--on-accent-container); box-shadow: none; }
 .mk-ebody { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 
+/* editable note title: borderless serif (headlineMedium), grows with the text, placeholder "Untitled" */
+.mk-title { display: block; width: 100%; flex: none; border: 0; outline: 0; background: transparent; resize: none; overflow: hidden; margin: 0;
+  padding: 2px 22px 8px; font-family: var(--font-serif); font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.2px;
+  color: var(--ink); caret-color: var(--accent); }
+.mk-title::placeholder { color: var(--ink-muted); opacity: 1; }
+.mk-title::selection { background: var(--selection); }
+.mk-caret { display: inline-block; width: 2px; height: 26px; margin-left: 2px; vertical-align: -4px; background: var(--accent); } /* static docs only */
+
 /* markdown source: textarea over a highlighted mirror */
 .mk-src { position: relative; padding: 6px 22px 60px; min-height: 100%; cursor: text; }
-.mk-hl, .mk-ta { font-family: var(--font-serif); font-size: 16px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: break-word; word-wrap: break-word;
+.mk-hl, .mk-ta { font-family: var(--font-serif); font-size: var(--ed-fs, 16px); line-height: 1.65; white-space: pre-wrap; overflow-wrap: break-word; word-wrap: break-word;
   letter-spacing: 0; margin: 0; padding: 0; border: 0; tab-size: 4; font-weight: 400; font-style: normal; }
 .mk-hl { color: var(--ink); pointer-events: none; }
 .mk-ta { position: absolute; left: 22px; top: 6px; width: calc(100% - 44px); height: calc(100% - 66px); background: transparent; color: transparent;
@@ -171,7 +188,7 @@
   text-transform: uppercase; color: var(--ink-muted); border-top: 1px dashed var(--line-strong); border-bottom: 1px solid var(--line); background: var(--paper); }
 
 /* rendered preview */
-.mk-pv { padding: 4px 24px 40px; font-family: var(--font-serif); font-size: 16px; line-height: 1.65; color: var(--ink); }
+.mk-pv { padding: 4px 24px 40px; font-family: var(--font-serif); font-size: var(--ed-fs, 16px); line-height: 1.65; color: var(--ink); }
 .mk-pv h1 { font-size: 28px; line-height: 1.2; font-weight: 600; margin: 6px 0 12px; letter-spacing: -.01em; }
 .mk-pv h2 { font-size: 21px; font-weight: 600; margin: 18px 0 6px; line-height: 1.3; }
 .mk-pv h3 { font-size: 17.5px; font-weight: 600; margin: 14px 0 4px; }
@@ -353,6 +370,20 @@
 .ios .mk-snack.at-lib { bottom: 96px; }
 .mk-snack .mk-i { color: var(--inverse-accent); }
 .mk-snack button { margin-left: auto; color: var(--inverse-accent); font-weight: 700; font-size: 13.5px; padding: 4px 2px; flex: none; }
+
+/* ---------- Settings ---------- */
+.mk-dtop { position: relative; }
+.mk-dtitle { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; font-size: 17px; font-weight: 600; }
+.android .mk-dtitle { position: static; transform: none; margin-left: 8px; font-size: 22px; font-weight: 400; }
+.mk-group { margin: 0 16px 8px; }
+.ios .mk-group { background: var(--surface); border-radius: var(--r-md); padding: 0 12px; }
+.mk-group > .mk-opt:last-child { border-bottom: 0; }
+.mk-setrow { display: flex; align-items: center; padding: 12px 6px 2px; }
+.mk-group .mk-seg { margin: 8px 0 12px; }
+.mk-sizeprev { border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 14px; margin: 0 0 14px; background: var(--paper); }
+.android .mk-sizeprev { border: 0; background: var(--surface-2); }
+.mk-sizeprev .cap { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+.mk-sizeprev p { margin: 4px 0 0; line-height: 1.625; color: var(--ink); }
 
 @keyframes mkspin { to { transform: rotate(360deg); } }
 @keyframes mkshim { from { background-position: 200% 0; } to { background-position: -200% 0; } }
