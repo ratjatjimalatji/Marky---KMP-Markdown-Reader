@@ -1,0 +1,38 @@
+name: Deploy design prototype to GitHub Pages
+
+on:
+  push:
+    branches: [develop]
+    paths: ["designs/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}marky/
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add a landing page that opens the prototype
+        run: |
+          cat > designs/index.html <<'HTML'
+          <!doctype html><meta charset="utf-8"><title>Marky</title>
+          <meta http-equiv="refresh" content="0; url=marky/">
+          <a href="marky/">Open the Marky prototype</a>
+          HTML
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: designs
+      - id: deployment
+        uses: actions/deploy-pages@v4
